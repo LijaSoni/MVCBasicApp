@@ -1,0 +1,39 @@
+﻿@model MVCBasicApp.Models.Insercls
+@{
+    ViewBag.Title = "insert_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert Form</h2>
+<div>
+    @using (Html.BeginForm("insert_click", "DBInsert", FormMethod.Post))
+    {
+        <div>
+            <label>Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.sname)
+            @Html.ValidationMessageFor(m => m.sname)
+        </div>
+        <div>
+            <label>Age:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.sage)
+            @Html.ValidationMessageFor(m => m.sage)
+        </div>
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.saddr)
+            @Html.ValidationMessageFor(m => m.saddr)
+        </div>
+        <div>
+            <input type="submit" value="Insert" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+    }
+</div>
+
+
